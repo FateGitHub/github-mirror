@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub-Mirror 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <div class="header-left">
+        <svg class="header-icon" viewBox="0 0 16 16" width="24" height="24" fill="currentColor">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        <h1 class="header-title">GitHub-Mirror 设置</h1>
+      </div>
+    </header>
+
+    <main class="options-main">
+      <section class="section">
+        <h2 class="section-title">选择镜像站</h2>
+        <p class="section-desc">选择用于替代 GitHub 的国内镜像站</p>
+        <div id="mirrorList" class="mirror-list"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">自定义镜像</h2>
+        <p class="section-desc">添加你自己的镜像站地址，并可立即检测当前镜像是否可访问</p>
+        <div class="custom-mirror-form">
+          <div class="input-group">
+            <input type="text" id="customName" placeholder="镜像站名称" class="input-field">
+            <input type="text" id="customDomain" placeholder="镜像站域名 (如 mirror.example.com)" class="input-field">
+          </div>
+          <div class="custom-mirror-actions">
+            <button id="btnAddCustom" class="btn-primary" type="button">添加镜像</button>
+            <button id="btnAddAndTest" class="btn-secondary" type="button">添加并测试当前镜像</button>
+            <button id="btnTestCurrentMirror" class="btn-secondary" type="button">测试当前镜像</button>
+          </div>
+        </div>
+        <div id="mirrorTestPanel" class="mirror-test-panel" aria-live="polite">
+          <div class="mirror-test-header">
+            <div>
+              <div class="mirror-test-title">镜像可访问性检测</div>
+              <div id="mirrorTestTarget" class="mirror-test-target">当前镜像：—</div>
+            </div>
+            <span id="mirrorTestBadge" class="mirror-test-badge status-idle">未检测</span>
+          </div>
+          <div id="mirrorTestMessage" class="mirror-test-message">添加成功后可立即测试当前镜像是否能连通。</div>
+          <div class="mirror-test-hint">说明：这里只检测浏览器到镜像站的网络可达性，不保证页面内容一定完整。</div>
+        </div>
+        <div id="customMirrorList" class="custom-mirror-list"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">数据管理</h2>
+        <div class="action-buttons">
+          <button id="btnExport" class="btn-secondary" type="button">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M2 2h12v2H2V2zm0 4h8v2H2V6zm0 4h8v2H2v-2zm12.5-1L11 11.5V9.5h-1v2l-3.5-1.5L10 8.5v2h1v-2l3.5 1.5z"/></svg>
+            导出设置
+          </button>
+          <button id="btnImport" class="btn-secondary" type="button">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M2 2h12v2H2V2zm0 4h8v2H2V6zm0 4h8v2H2v-2zM5.5 8l3.5 1.5v-2h1v2L14 8l-4 1.5v-2h-1v2L5.5 8z"/></svg>
+            导入设置
+          </button>
+        </div>
+        <input type="file" id="fileImport" accept=".json" hidden>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

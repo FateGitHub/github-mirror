@@ -1,0 +1,17 @@
+# 编辑器 & IDE
+.vscode/
+.idea/
+.codebuddy/
+*.iml
+*.swp
+*.swo
+*~
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 日志
+*.log
+.test-output.log
